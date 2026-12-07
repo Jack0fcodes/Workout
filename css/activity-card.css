@@ -79,3 +79,55 @@
   .calendar-section.contribution-section {padding:20px}
   .contribution-section .section-heading {margin-bottom:12px}
 }
+
+/* Activity heatmap: wider layout, larger flat square tiles */
+.contribution-section .contribution-cell {
+  border-radius: 3px;
+  box-shadow: none !important;
+}
+.contribution-section .contribution-cell.level-0 {
+  background: #17181b;
+  border: 1px solid #303238;
+}
+.contribution-section .contribution-cell.level-1 {
+  background: #303238;
+  border: 1px solid #3a3d44;
+}
+.contribution-section .contribution-cell.level-2 {
+  background: #555a64;
+  border: 1px solid #626873;
+}
+.contribution-section .contribution-cell.level-3 {
+  background: #858b96;
+  border: 1px solid #969ca7;
+}
+.contribution-section .contribution-cell.level-4 {
+  background: #c4c8d0;
+  border: 1px solid #d7dae0;
+}
+.contribution-section .contribution-legend i { border-radius: 3px; }
+@media (min-width: 900px) {
+  .contribution-section { padding: 24px 28px !important; }
+  .contribution-section .section-heading { margin-bottom: 20px; }
+  .contribution-section .contribution-months {
+    height: 28px;
+    font-size: 11px;
+  }
+  .contribution-section .contribution-grid { gap: 4px !important; }
+  .contribution-section .contribution-week {
+    grid-template-rows: repeat(7, 14px) !important;
+    gap: 4px !important;
+  }
+  .contribution-section .contribution-cell {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px;
+    min-height: 14px;
+    aspect-ratio: 1;
+  }
+  .contribution-section .contribution-legend { margin-top: 18px; }
+  .contribution-section .contribution-legend i { width: 14px; height: 14px; }
+}
+@media (max-width: 899px) {
+  .contribution-section .contribution-cell { border-radius: 3px; }
+}
