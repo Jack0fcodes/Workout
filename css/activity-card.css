@@ -1,122 +1,66 @@
-/* Activity card: match the same charcoal surface used by Workout, stats and Recent */
+/* Activity card: preserve the dark glossy glass surface */
 .contribution-section,
 .calendar-section.contribution-section {
-  background: #1b1c20;
-  border: 1px solid #303238;
-  border-radius: 18px;
-  box-shadow: 0 8px 24px #0002;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 18px;
+  background: linear-gradient(145deg, #24262b 0%, #1b1c20 58%, #191a1e 100%);
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 12px 30px #0005;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 20px;
 }
-
-/* Keep the activity title and spacing consistent with the other dashboard cards */
 .contribution-section .section-heading {
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .contribution-section .section-heading h2 {
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -.35px;
 }
-.contribution-section .calendar-subtitle {
-  display: none;
-}
+.contribution-section .calendar-subtitle { display: none; }
 
-/* Glass remains a subtle accent on the view switch, not the whole card */
+/* Keep the view selector glossy */
 .contribution-section .activity-toggle {
-  background: #151619;
-  border: 1px solid #303238;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: linear-gradient(145deg, #25272c, #17181c);
+  border: 1px solid #ffffff20;
+  box-shadow: inset 0 1px #ffffff0c, 0 4px 12px #0004;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
-.contribution-section .activity-toggle button {
-  border-radius: 8px;
-}
+.contribution-section .activity-toggle button { border-radius: 9px; }
 .contribution-section .activity-toggle button.active {
-  background: linear-gradient(145deg,#ffffff24,#ffffff0b);
-  border: 1px solid #ffffff25;
-  box-shadow: inset 0 1px #ffffff25, 0 3px 10px #0003;
+  background: linear-gradient(145deg,#ffffff30,#ffffff0c);
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px #ffffff35, 0 3px 10px #0004;
 }
+.contribution-section .contribution-scroll { padding: 4px 0 6px; }
 
-/* Retain the compact square heatmap and monochrome glass levels */
-.contribution-section .contribution-scroll {
-  padding: 2px 0 4px;
-}
-.contribution-section .contribution-cell.level-0 {
-  background: #17181b;
-  border-color: #27282d;
-}
-.contribution-section .contribution-cell.level-1 {
-  background: linear-gradient(145deg,#25272b,#1e2024);
-  border-color: #33353a;
-  box-shadow: inset 0 1px #ffffff08;
-}
-.contribution-section .contribution-cell.level-2 {
-  background: linear-gradient(145deg,#5a5e66,#3d4047);
-  border-color: #6a6e77;
-  box-shadow: inset 0 1px #ffffff24;
-}
-.contribution-section .contribution-cell.level-3 {
-  background: linear-gradient(145deg,#9297a1,#626771);
-  border-color: #a4a9b2;
-  box-shadow: inset 0 1px #ffffff35;
-}
-.contribution-section .contribution-cell.level-4 {
-  background: linear-gradient(145deg,#d5d8df,#858b96);
-  border-color: #d7dae0;
-  box-shadow: inset 0 1px #ffffff55,0 0 8px #dce1eb12;
-}
-.contribution-section .contribution-legend .level-0 {background:#17181b;border-color:#27282d}
-.contribution-section .contribution-legend .level-1 {background:linear-gradient(145deg,#25272b,#1e2024)}
-.contribution-section .contribution-legend .level-2 {background:linear-gradient(145deg,#3a3d43,#292b30)}
-.contribution-section .contribution-legend .level-3 {background:linear-gradient(145deg,#70757e,#454950)}
-.contribution-section .contribution-legend .level-4 {background:linear-gradient(145deg,#d5d8df,#858b96)}
-@media (min-width:900px) {
-  .contribution-section,
-  .calendar-section.contribution-section {padding:20px}
-  .contribution-section .section-heading {margin-bottom:12px}
-}
-
-/* Activity heatmap: wider layout, larger flat square tiles */
+/* Activity tiles alone are flat, larger, and square */
 .contribution-section .contribution-cell {
-  border-radius: 3px;
+  border-radius: 3px !important;
   box-shadow: none !important;
+  background-image: none !important;
 }
-.contribution-section .contribution-cell.level-0 {
-  background: #17181b;
-  border: 1px solid #303238;
-}
-.contribution-section .contribution-cell.level-1 {
-  background: #303238;
-  border: 1px solid #3a3d44;
-}
-.contribution-section .contribution-cell.level-2 {
-  background: #555a64;
-  border: 1px solid #626873;
-}
-.contribution-section .contribution-cell.level-3 {
-  background: #858b96;
-  border: 1px solid #969ca7;
-}
-.contribution-section .contribution-cell.level-4 {
-  background: #c4c8d0;
-  border: 1px solid #d7dae0;
-}
+.contribution-section .contribution-cell.level-0 { background: #17181b !important; border: 1px solid #303238; }
+.contribution-section .contribution-cell.level-1 { background: #303238 !important; border: 1px solid #3a3d44; }
+.contribution-section .contribution-cell.level-2 { background: #555a64 !important; border: 1px solid #626873; }
+.contribution-section .contribution-cell.level-3 { background: #858b96 !important; border: 1px solid #969ca7; }
+.contribution-section .contribution-cell.level-4 { background: #c4c8d0 !important; border: 1px solid #d7dae0; }
 .contribution-section .contribution-legend i { border-radius: 3px; }
-@media (min-width: 900px) {
-  .contribution-section { padding: 24px 28px !important; }
-  .contribution-section .section-heading { margin-bottom: 20px; }
-  .contribution-section .contribution-months {
-    height: 28px;
-    font-size: 11px;
-  }
-  .contribution-section .contribution-grid { gap: 4px !important; }
+.contribution-section .contribution-legend .level-0 { background:#17181b; border-color:#303238; }
+.contribution-section .contribution-legend .level-1 { background:#303238; }
+.contribution-section .contribution-legend .level-2 { background:#555a64; }
+.contribution-section .contribution-legend .level-3 { background:#858b96; }
+.contribution-section .contribution-legend .level-4 { background:#c4c8d0; }
+@media (min-width:900px) {
+  .contribution-section { padding: 22px 24px; }
+  .contribution-section .section-heading { margin-bottom: 18px; }
+  .contribution-section .contribution-months { height: 26px; font-size: 10px; }
+  .contribution-section .contribution-grid { gap: 4px; }
   .contribution-section .contribution-week {
-    grid-template-rows: repeat(7, 14px) !important;
-    gap: 4px !important;
+    grid-template-rows: repeat(7, 14px);
+    gap: 4px;
   }
   .contribution-section .contribution-cell {
     width: 14px !important;
@@ -125,9 +69,6 @@
     min-height: 14px;
     aspect-ratio: 1;
   }
-  .contribution-section .contribution-legend { margin-top: 18px; }
+  .contribution-section .contribution-legend { margin-top: 16px; }
   .contribution-section .contribution-legend i { width: 14px; height: 14px; }
-}
-@media (max-width: 899px) {
-  .contribution-section .contribution-cell { border-radius: 3px; }
 }
