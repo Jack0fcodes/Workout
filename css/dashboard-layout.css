@@ -49,9 +49,9 @@
     margin-left: auto;
   }
 
-  /* Give Activity the full dashboard width so the annual grid can breathe */
+  /* Put Activity beside Recent, directly below the primary dashboard row */
   .contribution-section {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 3;
     align-self: start;
     width: 100%;
@@ -61,8 +61,8 @@
   }
 
   .recent-section {
-    grid-column: 1 / -1;
-    grid-row: 4;
+    grid-column: 2;
+    grid-row: 3;
     align-self: start;
     width: 100%;
     min-width: 0;
@@ -92,20 +92,18 @@
     height: 22px;
   }
 
-  .contribution-body {
-    display: block;
-  }
+  .contribution-body { display: block; }
 
   .contribution-grid {
     width: 100%;
     grid-template-columns: repeat(53, minmax(0, 1fr));
-    gap: 4px;
+    gap: 3px;
   }
 
   .contribution-week {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(7, 14px);
-    gap: 4px;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    gap: 3px;
     justify-items: stretch;
     align-content: stretch;
   }
@@ -116,12 +114,10 @@
     min-width: 0;
     min-height: 0;
     aspect-ratio: 1;
-    border-radius: 3px;
+    border-radius: 2px;
   }
 
-  .contribution-legend {
-    margin-top: 12px;
-  }
+  .contribution-legend { margin-top: 12px; }
 
   .bottom-nav {
     width: min(640px, calc(100% - 64px));
@@ -133,33 +129,21 @@
 }
 
 @media (min-width: 900px) and (orientation: portrait) {
-  .app-shell {
-    width: min(100% - 48px, 1000px);
-  }
-
+  .app-shell { width: min(100% - 48px, 1000px); }
   .main-content {
     grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
     column-gap: 18px;
     row-gap: 18px;
   }
-
   .contribution-section,
-  .recent-section {
-    padding: 16px;
-  }
-
+  .recent-section { padding: 16px; }
   .contribution-grid,
-  .contribution-week {
-    gap: 2px;
-  }
+  .contribution-week { gap: 2px; }
 }
 
 /* Keep smaller tablets and phones in a clean single-column flow */
 @media (max-width: 899px) {
-  .main-content {
-    display: block;
-  }
-
+  .main-content { display: block; }
   .panel,
   .quick-stats,
   .contribution-section,
@@ -167,12 +151,6 @@
     width: 100%;
     margin-top: 18px;
   }
-
-  .quick-stats {
-    margin-bottom: 22px;
-  }
-
-  .contribution-chart {
-    min-width: 650px;
-  }
+  .quick-stats { margin-bottom: 22px; }
+  .contribution-chart { min-width: 650px; }
 }
