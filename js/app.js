@@ -61,6 +61,9 @@ function renderCalendar(){
    weeks+='<div class="contribution-week">'+cells+'</div>';
   }
   $("contributionMonths").innerHTML=months;$("contributionGrid").innerHTML=weeks;
+  // Keep the current week (and today's outlined square) in view on narrow split-screen layouts.
+  const yearScroll=document.querySelector(".contribution-scroll");
+  if(yearScroll)yearScroll.scrollLeft=Math.max(0,yearScroll.scrollWidth-yearScroll.clientWidth);
   $("activitySummary").textContent=active+" workout days in the last 12 months";
  }
 }
