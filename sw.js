@@ -1,5 +1,5 @@
-const CACHE="workout-v47";
-const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg","./css/style.css?v=38","./css/dashboard-layout.css?v=36","./css/activity-card.css?v=41","./js/storage.js?v=36","./js/routines.js?v=36","./js/alarm.js?v=36","./js/timer.js?v=36","./js/journal.js?v=36","./js/app.js?v=40","./js/reminder-settings.js?v=1"];
+const CACHE="workout-v48";
+const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg","./css/style.css?v=38","./css/dashboard-layout.css?v=36","./css/activity-card.css?v=41","./js/storage.js?v=36","./js/routines.js?v=36","./js/alarm.js?v=36","./js/timer.js?v=36","./js/journal.js?v=36","./js/app.js?v=41","./js/reminder-settings.js?v=1"];
 self.addEventListener("install",event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)))});
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
